@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SOLSTICE // PAGE 01 — Signs &amp; Self-Check</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* === MAIN BACKGROUND IMAGE (REPLACE HERE) === */
+    body {
+      background: transparent;
+      background-image: url('https://i.pinimg.com/originals/75/37/fc/7537fcc63babf246b2ad52936e53d356.gif'); 
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+    }
+
+    :root {
+      --bg-paper: transparent;
+      --bg-stone: rgba(236, 238, 233, 0.45);
+      --ink-black: #111111;
+      --ink-muted: #52554E;
+      --line-dark: #1E201D;
+      --line-subtle: #C6C9C1;
+      --moss-green: #5B6F52;
+      --moss-dark: #34422E;
+      --poppy-red: #E24727;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink-black);
+      font-family: 'IBM Plex Mono', monospace;
+      overflow-x: hidden;
+    }
+
+    .font-display {
+      font-family: 'Space Grotesk', sans-serif;
+      letter-spacing: -0.03em;
+    }
+
+    .font-tech {
+      font-family: 'IBM Plex Mono', monospace;
+    }
+
+    /* Technical Hairline Frame & Micro-Grid (Transparent Canvas) */
+    .editorial-canvas {
+      background: transparent;
+      border: 1px solid var(--line-subtle);
+      position: relative;
+    }
+
+    /* Subtle horizontal registration rules matching reference */
+    .editorial-canvas::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to bottom, transparent 49.8%, rgba(17, 17, 17, 0.05) 50%, transparent 50.2%),
+        linear-gradient(to right, transparent 49.9%, rgba(17, 17, 17, 0.05) 50%, transparent 50.1%);
+      pointer-events: none;
+    }
+
+    /* Hatched Progress / Barcode Bars (Bottom-Left Index) */
+    .hatch-bar {
+      height: 11px;
+      background: repeating-linear-gradient(
+        -55deg,
+        #111111,
+        #111111 1.5px,
+        transparent 1.5px,
+        transparent 4.5px
+      );
+      border: 1px solid #111111;
+      transition: background 0.25s ease, transform 0.2s ease;
+    }
+
+    .check-row.checked .hatch-bar {
+      background: repeating-linear-gradient(
+        -55deg,
+        var(--poppy-red),
+        var(--poppy-red) 2px,
+        #111111 2px,
+        #111111 4px
+      );
+      border-color: var(--poppy-red);
+    }
+
+    /* Floating Botanical Rock Sculpture */
+    .rock-float {
+      animation: rockLevitate 6.5s ease-in-out infinite;
+    }
+
+    @keyframes rockLevitate {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+
+    /* Frosted Translucent Glass Pixel Grid Tiles over Centerpiece */
+    .glass-tile {
+      background: rgba(245, 246, 243, 0.26);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      box-shadow: inset 0 0 12px rgba(255, 255, 255, 0.35);
+      transition: all 0.22s ease;
+      cursor: pointer;
+    }
+
+    .glass-tile:hover,
+    .glass-tile.active-tile {
+      background: rgba(245, 246, 243, 0.58);
+      border-color: #111111;
+      transform: scale(1.03);
+    }
+
+    /* Callout Node Square Pulse */
+    .node-dot {
+      transition: fill 0.2s ease, transform 0.2s ease;
+    }
+
+    .callout-card {
+      transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .callout-card:hover,
+    .callout-card.is-highlighted {
+      background-color: rgba(255, 255, 255, 0.65);
+      border-color: #111111;
+      transform: translateY(-2px);
+    }
+
+    /* Pill Navigation Buttons */
+    .swiss-pill {
+      border: 1px solid #111111;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.45);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      color: #111111;
+      transition: all 0.18s ease;
+    }
+
+    .swiss-pill:hover {
+      background: #111111;
+      color: #FFFFFF;
+    }
+
+    .swiss-pill.active-pill {
+      background: #111111;
+      color: #FFFFFF;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .rock-float {
+        animation: none;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen p-2 sm:p-5 md:p-7 flex items-center justify-center selection:bg-[#111111] selection:text-white">
+
+  <!-- MAIN EDITORIAL FRAME -->
+  <main class="editorial-canvas w-full max-w-[1380px] rounded-lg px-4 sm:px-8 py-4 sm:py-6 flex flex-col justify-between gap-6">
+
+    <!-- =======================================================================
+         1. TOP TECHNICAL HEADER BAR
+         ======================================================================= -->
+    <header class="relative z-20 flex flex-wrap items-center justify-between gap-3 text-[10px] sm:text-[11px] uppercase tracking-[0.14em] text-[#111111]">
+      <!-- Left: Brand & Back Link -->
+      <div class="flex items-center gap-3">
+        <a href="index.html" class="font-bold hover:underline underline-offset-4 flex items-center gap-1.5">
+          <span>←</span>
+          <span>SOLSTICE</span>
+        </a>
+        <span class="text-[#8E9289]">/</span>
+        <span class="text-[#52554E]">PAGE 01 — VIOLETA URQUIDI</span>
+      </div>
+
+      <!-- Center: Boxed Label & Wireframe Globe -->
+      <div class="flex flex-col items-center gap-1.5 mx-auto sm:mx-0">
+        <div class="border border-[#111111] px-3 py-0.5 bg-white/40 backdrop-blur-sm font-semibold tracking-[0.18em]">
+          SIGNS &amp; SELF-CHECK
+        </div>
+        <!-- Minimal Wireframe Globe SVG -->
+        <svg width="26" height="15" viewBox="0 0 26 15" fill="none" aria-hidden="true">
+          <ellipse cx="13" cy="7.5" rx="12" ry="6.5" stroke="#111111" stroke-width="0.9" />
+          <ellipse cx="13" cy="7.5" rx="5.5" ry="6.5" stroke="#111111" stroke-width="0.9" />
+          <line x1="1" y1="7.5" x2="25" y2="7.5" stroke="#111111" stroke-width="0.9" />
+          <line x1="13" y1="1" x2="13" y2="14" stroke="#111111" stroke-width="0.9" />
+        </svg>
+      </div>
+
+      <!-- Right: Live Local Time -->
+      <div class="text-right leading-tight">
+        <div class="text-[9px] text-[#6E7269] tracking-[0.16em]">LOCAL TIME</div>
+        <div id="liveClock" class="font-semibold tracking-[0.12em]">PHX 11:01 AM</div>
+      </div>
+    </header>
+
+    <!-- =======================================================================
+         2. UPPER-LEFT DISPLAY HEADLINE + CENTERPIECE DIAGRAM + RIGHT DEFINITION
+         ======================================================================= -->
+    <section class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center my-1">
+
+      <!-- LEFT COLUMN (4 Cols): Massive Neo-Grotesque Title + Left Callout -->
+      <div class="lg:col-span-4 flex flex-col justify-between gap-6 self-stretch">
+        <div>
+          <div class="flex items-start gap-2">
+            <h1 class="font-display font-bold uppercase text-4xl sm:text-5xl xl:text-[3.4rem] leading-[0.94] text-[#111111]">
+              INVISIBLE<br />SIGNALS.
+            </h1>
+            <div class="flex flex-col items-start gap-1 mt-1">
+              <span class="text-[11px] font-bold leading-none">+</span>
+              <span class="border border-[#111111] px-1.5 py-0.5 text-[8px] font-semibold tracking-[0.14em] uppercase bg-white/40 backdrop-blur-sm whitespace-nowrap">
+                TEEN AWARENESS
+              </span>
+            </div>
+          </div>
+          <p class="mt-3 text-[11px] uppercase tracking-[0.08em] text-[#52554E] max-w-xs leading-relaxed">
+            RECOGNIZING DISSOCIATION &amp; ALEXITHYMIA BEFORE THEY ARE MISLABELED AS DEFIANCE.
+          </p>
+        </div>
+
+        <!-- Callout 01 (Left): Blank Stares & Shutdown -->
+        <div id="callout-0" class="callout-card border border-transparent p-3 rounded max-w-xs">
+          <div class="flex items-center gap-2 mb-1">
+            <span class="inline-block w-2.5 h-2.5 border border-[#111111] bg-[#111111]"></span>
+            <span class="text-[9px] font-bold tracking-[0.16em] uppercase text-[#5B6F52]">SIGNAL 01 // CLASSROOM</span>
+          </div>
+          <p class="text-[10px] sm:text-[11px] uppercase leading-[1.45] tracking-[0.06em] text-[#111111]">
+            BLANK STARES &amp; FROZEN POSTURE ARE NEUROLOGICAL FREEZE RESPONSES—NOT LAZINESS OR DISRESPECT.
+          </p>
+          <!-- Technical Elbow Line (Desktop) -->
+          <svg class="hidden lg:block w-full h-7 mt-1 overflow-visible" viewBox="0 0 240 28" fill="none" aria-hidden="true">
+            <polyline points="0,4 145,4 175,24 235,24" stroke="#111111" stroke-width="1" />
+            <rect x="232" y="20" width="7" height="7" fill="transparent" stroke="#111111" stroke-width="1.2" />
+            <rect x="234" y="22" width="3" height="3" fill="#111111" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- CENTER COLUMN (4 Cols): Open Transparent Centerpiece with Interactive Frosted Glass Tiles -->
+      <div class="lg:col-span-4 flex flex-col items-center justify-center relative py-2">
+
+        <!-- Upper Callout 02: Emotional Blindness -->
+        <div id="callout-1" class="callout-card self-end lg:mr-2 mb-2 border border-transparent p-2.5 rounded max-w-[235px]">
+          <div class="text-[9px] font-bold tracking-[0.16em] uppercase text-[#E24727] mb-0.5">
+            SIGNAL 02 // ALEXITHYMIA
+          </div>
+          <p class="text-[10px] uppercase leading-[1.4] tracking-[0.05em] text-[#111111]">
+            DIFFICULTY NAMING INTERNAL EMOTIONS; FEELING “EMPTY” OR UNABLE TO ANSWER “WHAT’S WRONG?”
+          </p>
+          <svg class="hidden lg:block w-36 h-6 mt-1" viewBox="0 0 140 24" fill="none" aria-hidden="true">
+            <polyline points="135,4 45,4 25,20 6,20" stroke="#111111" stroke-width="1" />
+            <rect x="2" y="16" width="7" height="7" fill="transparent" stroke="#111111" stroke-width="1.2" />
+            <rect x="4" y="18" width="3" height="3" fill="#E24727" />
+          </svg>
+        </div>
+
+        <!-- Open Transparent Center Area (Shows Your Background Image Directly Through) -->
+        <div class="relative w-[270px] sm:w-[320px] h-[250px] sm:h-[290px] flex items-center justify-center rock-float select-none">
+          <!-- Interactive Frosted Translucent Glass Pixel Grid Overlay -->
+          <div class="absolute inset-0 pointer-events-none flex items-center justify-center">
+            <div class="grid grid-cols-3 gap-1.5 w-[164px] h-[176px] pointer-events-auto">
+              <div></div>
+              <button type="button" data-tile="0" class="glass-tile rounded-[2px] flex items-end justify-end p-1" title="Inspect Signal 01">
+                <span class="text-[8px] font-bold text-[#111111]">01</span>
+              </button>
+              <div></div>
+
+              <div></div>
+              <button type="button" data-tile="1" class="glass-tile rounded-[2px] flex items-end justify-end p-1" title="Inspect Signal 02">
+                <span class="text-[8px] font-bold text-[#111111]">02</span>
+              </button>
+              <div></div>
+
+              <div></div>
+              <div></div>
+              <button type="button" data-tile="2" class="glass-tile rounded-[2px] flex items-end justify-end p-1" title="Inspect Signal 03">
+                <span class="text-[8px] font-bold text-[#111111]">03</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Interactive Readout Pill Under Centerpiece -->
+        <div id="tileReadout" class="mt-1 px-3 py-1 border border-[#111111] bg-white/55 backdrop-blur-sm text-[10px] uppercase tracking-[0.08em] text-[#111111] text-center max-w-xs">
+          CLICK GLASS TILES [01–03] TO INSPECT STRESS SIGNALS
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN (4 Cols): SOLSTICE / 01 Technical Definition Box + Bottom Callout -->
+      <div class="lg:col-span-4 flex flex-col justify-between gap-6 self-stretch">
+
+        <!-- Technical Dictionary Definition Box -->
+        <div class="lg:ml-auto w-full max-w-xs">
+          <div class="border border-[#111111] bg-white/45 backdrop-blur-sm p-3.5 relative">
+            <div class="flex items-center justify-between border-b border-[#111111] pb-1.5 mb-2.5">
+              <span class="font-display font-bold text-base tracking-tight uppercase">SOLSTICE</span>
+              <span class="text-[10px] text-[#52554E] font-semibold">/ 01</span>
+            </div>
+
+            <div class="space-y-2 text-[10px] uppercase tracking-[0.08em] leading-relaxed">
+              <div>
+                <div class="font-bold text-[#111111]">ALEXITHYMIA (EMOTIONAL BLINDNESS)</div>
+                <div class="text-[#52554E]">+ INABILITY TO IDENTIFY OR NAME FEELINGS</div>
+              </div>
+              <div>
+                <div class="font-bold text-[#111111]">DISSOCIATION (FREEZE RESPONSE)</div>
+                <div class="text-[#52554E]">+ BRAIN DETACHES FROM BODY OR SURROUNDINGS</div>
+              </div>
+              <div class="pt-1 border-t border-[#C6C9C1] font-semibold text-[#34422E] flex items-center gap-1.5">
+                <span>→</span>
+                <span>AUTOMATIC SURVIVAL MECHANISM</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Technical Elbow Line Connecting Right Box to Center -->
+          <svg class="hidden lg:block w-full h-8 -ml-10 overflow-visible" viewBox="0 0 220 30" fill="none" aria-hidden="true">
+            <polyline points="190,0 190,14 95,26 8,26" stroke="#111111" stroke-width="1" />
+            <rect x="2" y="22" width="7" height="7" fill="transparent" stroke="#111111" stroke-width="1.2" />
+            <rect x="4" y="24" width="3" height="3" fill="#111111" />
+          </svg>
+        </div>
+
+        <!-- Bottom-Center/Right Callout 03: Memory Gaps & Missed Directions -->
+        <div id="callout-2" class="callout-card lg:ml-4 border border-transparent p-3 rounded max-w-xs">
+          <svg class="hidden lg:block w-36 h-6 mb-1" viewBox="0 0 140 24" fill="none" aria-hidden="true">
+            <rect x="2" y="2" width="7" height="7" fill="transparent" stroke="#111111" stroke-width="1.2" />
+            <rect x="4" y="4" width="3" height="3" fill="#111111" />
+            <polyline points="9,5 45,5 68,20 135,20" stroke="#111111" stroke-width="1" />
+          </svg>
+          <div class="text-[9px] font-bold tracking-[0.16em] uppercase text-[#5B6F52] mb-0.5">
+            SIGNAL 03 // MEMORY &amp; FOCUS
+          </div>
+          <p class="text-[10px] uppercase leading-[1.45] tracking-[0.06em] text-[#111111]">
+            SUDDEN MEMORY GAPS, MISSED VERBAL DIRECTIONS, &amp; FEELING LIKE AN AUTOMATED ROBOT.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         3. BOTTOM ROW: LEFT INTERACTIVE SELF-CHECK INDEX + RIGHT CAMPAIGN NOTE & 3 PILLS
+         ======================================================================= -->
+    <footer class="relative z-20 grid grid-cols-1 lg:grid-cols-12 gap-6 items-end pt-3 border-t border-[#C6C9C1]/70">
+
+      <!-- BOTTOM-LEFT (6 Cols): [ CORE SIGNS & SELF-CHECK ] Index with Hatched Bars -->
+      <div class="lg:col-span-6 space-y-2.5">
+        <div class="flex items-center justify-between max-w-md">
+          <span class="text-[10px] font-bold uppercase tracking-[0.14em] text-[#111111]">
+            [ CORE SIGNS &amp; SELF-CHECK — CLICK TO LOG ]
+          </span>
+          <span id="selfCheckCounter" class="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#5B6F52]">
+            0 / 4 CHECKED
+          </span>
+        </div>
+
+        <div class="grid grid-cols-12 gap-3 items-stretch max-w-lg">
+          <!-- Left Decorative Barcode / Pixel Column -->
+          <div class="col-span-2 border border-[#111111] flex flex-col justify-between p-1.5 bg-white/40 backdrop-blur-sm" aria-hidden="true">
+            <svg viewBox="0 0 36 36" class="w-full h-8">
+              <line x1="2" y1="18" x2="34" y2="18" stroke="#111111" stroke-width="1" />
+              <line x1="18" y1="2" x2="18" y2="34" stroke="#111111" stroke-width="1" />
+              <line x1="8" y1="28" x2="28" y2="8" stroke="#111111" stroke-width="1" />
+            </svg>
+            <div class="grid grid-cols-3 gap-0.5 pt-2 border-t border-[#111111]">
+              <span class="h-2.5 bg-[#111111]"></span>
+              <span class="h-2.5 bg-[#9EA299]"></span>
+              <span class="h-2.5 bg-transparent"></span>
+              <span class="h-2.5 bg-[#9EA299]"></span>
+              <span class="h-2.5 bg-[#E24727]"></span>
+              <span class="h-2.5 bg-[#111111]"></span>
+              <span class="h-2.5 bg-transparent"></span>
+              <span class="h-2.5 bg-[#111111]"></span>
+              <span class="h-2.5 bg-[#9EA299]"></span>
+            </div>
+          </div>
+
+          <!-- 4 Interactive Self-Check Rows -->
+          <div class="col-span-10 space-y-2">
+            <button type="button" class="check-row w-full text-left group cursor-pointer" data-check="0">
+              <div class="flex items-center justify-between text-[9px] uppercase tracking-[0.12em] mb-0.5">
+                <span class="font-bold">01. ///////////////////////</span>
+                <span class="check-status text-[#52554E]">[ UNCHECKED ]</span>
+              </div>
+              <div class="hatch-bar w-full mb-0.5"></div>
+              <div class="text-[10px] font-semibold uppercase tracking-[0.08em] group-hover:text-[#E24727] transition">
+                ZONING OUT OR BLANK STARES DURING STRESS
+              </div>
+            </button>
+
+            <button type="button" class="check-row w-full text-left group cursor-pointer" data-check="1">
+              <div class="flex items-center justify-between text-[9px] uppercase tracking-[0.12em] mb-0.5">
+                <span class="font-bold">02. ///////////////////////</span>
+                <span class="check-status text-[#52554E]">[ UNCHECKED ]</span>
+              </div>
+              <div class="hatch-bar w-11/12 mb-0.5"></div>
+              <div class="text-[10px] font-semibold uppercase tracking-[0.08em] group-hover:text-[#E24727] transition">
+                NOT KNOWING WHAT EMOTION YOU ARE FEELING
+              </div>
+            </button>
+
+            <button type="button" class="check-row w-full text-left group cursor-pointer" data-check="2">
+              <div class="flex items-center justify-between text-[9px] uppercase tracking-[0.12em] mb-0.5">
+                <span class="font-bold">03. ///////////////////////</span>
+                <span class="check-status text-[#52554E]">[ UNCHECKED ]</span>
+              </div>
+              <div class="hatch-bar w-10/12 mb-0.5"></div>
+              <div class="text-[10px] font-semibold uppercase tracking-[0.08em] group-hover:text-[#E24727] transition">
+                FEELING DETACHED FROM YOUR BODY OR ROOM
+              </div>
+            </button>
+
+            <button type="button" class="check-row w-full text-left group cursor-pointer" data-check="3">
+              <div class="flex items-center justify-between text-[9px] uppercase tracking-[0.12em] mb-0.5">
+                <span class="font-bold">04. ///////////////////////</span>
+                <span class="check-status text-[#52554E]">[ UNCHECKED ]</span>
+              </div>
+              <div class="hatch-bar w-full mb-0.5"></div>
+              <div class="text-[10px] font-semibold uppercase tracking-[0.08em] group-hover:text-[#E24727] transition">
+                SUDDEN MEMORY GAPS OR MISSED INSTRUCTIONS
+              </div>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- BOTTOM-RIGHT (6 Cols): Dark Header Note Box + 3 Pill Navigation Buttons -->
+      <div class="lg:col-span-6 flex flex-col lg:items-end justify-end gap-2.5">
+        <div class="w-full max-w-md border border-[#111111] bg-[#F5F6F3]">
+          <!-- Solid Black Title Bar (Matches NOT A STUDIO — JUST ME) -->
+          <div class="bg-[#111111] text-[#F5F6F3] px-3 py-1 flex items-center justify-between text-[10px] font-bold uppercase tracking-[0.14em]">
+            <span>NOT DEFIANCE — JUST A STRESS RESPONSE</span>
+            <span>×</span>
+          </div>
+          <div id="selfCheckFeedback" class="p-3 text-[10px] sm:text-[11px] leading-[1.55] text-[#111111]">
+      <!-- BOTTOM-RIGHT (6 Cols): Dark Header Note Box + Pill Navigation Buttons -->
+      <div class="lg:col-span-6 flex flex-col lg:items-end justify-end gap-2.5">
+        <div class="w-full max-w-md border border-[#111111] bg-white/45 backdrop-blur-sm">
+          <!-- Solid Black Title Bar -->
+          <div class="bg-[#111111] text-white px-3 py-1 flex items-center justify-between text-[10px] font-bold uppercase tracking-[0.14em]">
+            <span>NOT DEFIANCE — JUST A STRESS RESPONSE</span>
+            <span>×</span>
+          </div>
+          <div id="selfCheckFeedback" class="p-3 text-[10px] sm:text-[11px] leading-[1.55] text-[#111111]">
+            Created by <strong>Violeta Urquidi</strong> for the Teen Mental Health Awareness Campaign. 
+			~10% of teens experience alexithymia and ~11%–12% experience dissociation (mean onset age 16). 
+			Check any signals on the left to see a tailored grounding note.
+          </div>
+        </div>
+
+        <!-- Rounded Pill Navigation Buttons -->
+        <nav aria-label="Campaign Pages" class="w-full max-w-md flex flex-wrap items-center justify-between gap-2">
+          <a href="Index000.html"
+             class="swiss-pill flex-1 text-center px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em]">
+            HOME
+          </a>
+          <a href="page1.html"
+             class="swiss-pill active-pill flex-1 text-center px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em]">
+            PAGE 01
+          </a>
+          <a href="page2.html"
+             class="swiss-pill flex-1 text-center px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em]">
+            PAGE 02
+          </a>
+          <a href="page3.html"
+             class="swiss-pill flex-1 text-center px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em]">
+            PAGE 03
+          </a>
+        </nav>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      // 1. Live Local Time Clock
+      function updateClock() {
+        const now = new Date();
+        let h = now.getHours();
+        const m = String(now.getMinutes()).padStart(2, "0");
+        const ampm = h >= 12 ? "PM" : "AM";
+        h = h % 12 || 12;
+        const el = document.getElementById("liveClock");
+        if (el) el.textContent = `PHX ${String(h).padStart(2, "0")}:${m} ${ampm}`;
+      }
+      updateClock();
+      setInterval(updateClock, 15000);
+
+      // 2. Interactive Frosted Glass Grid Tiles
+      const tileDetails = [
+        "SIGNAL 01: BLANK STARES & FREEZE — THE NERVOUS SYSTEM PAUSES WHEN OVERWHELMED.",
+        "SIGNAL 02: ALEXITHYMIA — ~7%–10% OF TEENS STRUGGLE TO LABEL INTERNAL EMOTIONS.",
+        "SIGNAL 03: DISSOCIATION — ~11%–12% OF STUDENTS EXPERIENCE MEMORY GAPS OR FOG."
+      ];
+      const readoutEl = document.getElementById("tileReadout");
+      const tiles = document.querySelectorAll(".glass-tile");
+
+      tiles.forEach((tile) => {
+        tile.addEventListener("click", () => {
+          const idx = Number(tile.getAttribute("data-tile")) || 0;
+          tiles.forEach((t) => t.classList.remove("active-tile"));
+          tile.classList.add("active-tile");
+
+          document.querySelectorAll(".callout-card").forEach((c) => c.classList.remove("is-highlighted"));
+          const targetCallout = document.getElementById(`callout-${idx}`);
+          if (targetCallout) targetCallout.classList.add("is-highlighted");
+
+          if (readoutEl) readoutEl.textContent = tileDetails[idx];
+        });
+      });
+
+      // 4. Interactive Self-Check Index Rows
+      const checkRows = document.querySelectorAll(".check-row");
+      const counterEl = document.getElementById("selfCheckCounter");
+      const feedbackEl = document.getElementById("selfCheckFeedback");
+
+      function updateSelfCheck() {
+        const checkedCount = document.querySelectorAll(".check-row.checked").length;
+        if (counterEl) counterEl.textContent = `${checkedCount} / 4 CHECKED`;
+
+        if (!feedbackEl) return;
+        if (checkedCount === 0) {
+          feedbackEl.innerHTML =
+            "Created by <strong>Violeta Urquidi</strong> for the Teen Mental Health Awareness Campaign. ~10% of teens experience alexithymia and ~11%–12% experience dissociation (mean onset age 16). Check any signals on the left to see a tailored grounding note.";
+        } else if (checkedCount <= 2) {
+          feedbackEl.innerHTML =
+            `<strong>${checkedCount} SIGNAL(S) LOGGED:</strong> These are common, involuntary stress responses—not a personal flaw. Try checking basic needs (water, food, rest) and feeling your weight in your chair.`;
+        } else {
+          feedbackEl.innerHTML =
+            `<strong>${checkedCount} SIGNALS LOGGED:</strong> Frequent numbness or spacing out can feel isolating. Consider sharing this self-check with a school counselor or trusted adult, and explore <strong>Page 02: Grounding</strong>.`;
+        }
+      }
+
+      checkRows.forEach((row) => {
+        row.addEventListener("click", () => {
+          const isChecked = row.classList.toggle("checked");
+          const statusEl = row.querySelector(".check-status");
+          if (statusEl) {
+            statusEl.textContent = isChecked ? "[ LOGGED ✓ ]" : "[ UNCHECKED ]";
+            statusEl.style.color = isChecked ? "#E24727" : "#52554E";
+          }
+          updateSelfCheck();
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
